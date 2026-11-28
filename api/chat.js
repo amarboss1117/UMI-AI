@@ -80,10 +80,18 @@ You can also answer general questions.
       });
     }
 
-    return res.status(200).json({
-      reply: data.output_text || "No response received."
-    });
+    const reply =
+  data.output_text ||
+  (data.steps || [])
+    .filter(step => step.type === "model_output")
+    .flatMap(step => step.content || [])
+    .filter(item => item.type === "text")
+    .map(item => item.text)
+    .join("");
 
+return res.status(200).json({
+  reply: reply || "No response received."
+});
   } catch (error) {
     return res.status(500).json({
       error: "Something went wrong."
