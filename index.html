@@ -80,16 +80,43 @@ function addMessage(text,type){
  chat.scrollTop=chat.scrollHeight;
 }
 
-function sendMessage(){
- const text=input.value.trim();
- if(!text)return;
- addMessage(text,"user");
- input.value="";
- addMessage(
- "Thank you for your question! UMI AI is being prepared to teach UMI CODE. 🤖\n\nጥያቄህ ተቀብያለሁ። UMI CODE ማስተማሪያዬ በመዘጋጀት ላይ ነው።",
- "bot"
- );
+async function sendMessage(){
+  const text=input.value.trim();
+  if(!text)return;
+
+  addMessage(text,"user");
+  input.value="";
+
+  const loading=document.createElement("div");
+  loading.className="msg bot";
+  loading.textContent="UMI AI is thinking...";
+  chat.appendChild(loading);
+  chat.scrollTop=chat.scrollHeight;
+
+  try {
+    const response=await fetch("/api/chat",{
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({message:text})
+    });
+
+    const data=await response.json();
+    loading.remove();
+
+    if(!response.ok){
+      addMessage(data.error || "AI service error.","bot");
+      return;
+    }
+
+    addMessage(data.reply || "No response received.","bot");
+
+  } catch(error) {
+    loading.remove();
+    addMessage("Connection error. Please try again.","bot");
+  }
 }
+
+
 
 function voiceInput(){
  const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
