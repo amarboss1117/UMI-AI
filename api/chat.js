@@ -75,11 +75,10 @@ You can also answer general questions.
     const data = await response.json();
 
     if (!response.ok) {
-      return res.status(response.status).json({
-        error: "AI service error."
-      });
-    }
-
+  return res.status(502).json({
+    error: data?.error?.message || "Gemini API request failed."
+  });
+      }
     const reply =
   data.output_text ||
   (data.steps || [])
