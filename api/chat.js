@@ -66,7 +66,7 @@ You can also answer general questions.
           "x-goog-api-key": apiKey
         },
         body: JSON.stringify({
-          model: "gemini-3.8-flash",
+          model: "gemini-2.5-flash",
           input: systemPrompt + "\n\nUser: " + message
         })
       }
