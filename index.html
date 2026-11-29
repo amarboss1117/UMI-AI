@@ -5,137 +5,408 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>UMI AI</title>
+
 <style>
 *{box-sizing:border-box}
 body{
  margin:0;background:#050914;color:white;
  font-family:Arial,sans-serif;
- display:flex;justify-content:center;
- min-height:100vh;
+ display:flex;min-height:100vh;
 }
-.app{width:100%;max-width:650px;padding:20px}
-header{text-align:center;padding:20px}
-h1{color:#2196ff;font-size:38px;margin:5px}
+button{cursor:pointer;border:0;color:white}
+.app{display:flex;width:100%;min-height:100vh}
+
+/* SIDEBAR */
+.sidebar{
+ width:250px;background:#080f1e;
+ border-right:1px solid #17365d;
+ padding:15px;display:flex;flex-direction:column;
+}
+.brand{
+ color:#2196ff;font-size:25px;font-weight:bold;
+ padding:12px 5px;
+}
+.new-chat{
+ background:#0878e8;padding:13px;
+ border-radius:10px;font-size:15px;
+ margin-bottom:20px;
+}
+.history-title{
+ color:#7188a8;font-size:12px;
+ margin:8px 5px;
+}
+#history{
+ overflow-y:auto;flex:1;
+}
+.history-item{
+ display:flex;align-items:center;gap:5px;
+ padding:10px;border-radius:8px;
+ margin:4px 0;color:#d7e5f7;
+ cursor:pointer;font-size:14px;
+}
+.history-item:hover,.history-item.active{
+ background:#152a49;
+}
+.history-name{
+ flex:1;overflow:hidden;
+ white-space:nowrap;text-overflow:ellipsis;
+}
+.delete-chat{
+ background:transparent;color:#8ba6c8;
+ padding:5px;font-size:15px;
+}
+.delete-chat:hover{color:#ff5555}
+
+/* MAIN */
+.main{
+ flex:1;min-width:0;
+ display:flex;flex-direction:column;
+ max-width:900px;margin:auto;
+ padding:15px;width:100%;
+}
+header{text-align:center;padding:12px}
+h1{color:#2196ff;font-size:35px;margin:5px}
 header p{color:#91a9c9}
 .status{color:#28e89a;font-size:13px}
+
+.topbar{
+ display:flex;justify-content:space-between;
+ align-items:center;
+}
+.menu-button{
+ background:#152a49;padding:10px 14px;
+ border-radius:9px;
+}
+
 #chat{
- height:55vh;overflow-y:auto;
+ height:65vh;overflow-y:auto;
  background:#0c1628;border:1px solid #17365d;
  border-radius:15px;padding:15px;
 }
-.msg{padding:12px;margin:10px 0;
+.msg{
+ padding:12px;margin:10px 0;
  border-radius:12px;max-width:85%;
- line-height:1.5;white-space:pre-wrap}
+ line-height:1.5;white-space:pre-wrap;
+ overflow-wrap:anywhere;
+}
 .bot{background:#152a49}
 .user{background:#0755a0;margin-left:auto}
-.controls{display:flex;gap:8px;margin-top:12px}
+
+.controls{
+ display:flex;gap:8px;margin-top:12px;
+}
 input{
  flex:1;min-width:0;padding:14px;
  border-radius:25px;border:1px solid #2464a0;
  background:#101d32;color:white;outline:none;
 }
-button{
- border:0;border-radius:25px;padding:12px;
- background:#0878e8;color:white;font-size:16px;
+.send-button{
+ border-radius:25px;padding:12px 18px;
+ background:#0878e8;font-size:17px;
+}
+.voice-button{
+ border-radius:25px;padding:12px;
+ background:#152a49;font-size:17px;
 }
 .note{text-align:center;color:#7188a8;font-size:12px}
+
+/* MOBILE */
+@media(max-width:650px){
+ .sidebar{
+  position:fixed;left:-270px;top:0;bottom:0;
+  z-index:10;transition:left .25s;
+  box-shadow:5px 0 20px #0008;
+ }
+ .sidebar.open{left:0}
+ .main{padding:10px}
+ #chat{height:65vh}
+ h1{font-size:30px}
+}
 </style>
 </head>
+
 <body>
 <div class="app">
-<header>
-<h1>UMI AI</h1>
-<p>Created by Amar Boss</p>
-<div class="status">● UMI CODE Assistant</div>
-</header>
 
-<div id="chat">
-<div class="msg bot">
-Hello! 👋 Welcome to UMI AI.
+<aside class="sidebar" id="sidebar">
+ <div class="brand">UMI AI</div>
 
-ሰላም! ወደ UMI AI በደህና መጡ።
+ <button class="new-chat" onclick="newChat()">
+  + New Chat
+ </button>
 
-I am your UMI CODE teacher.
-እኔ የUMI CODE መምህርህ ነኝ።
-</div>
-</div>
+ <div class="history-title">PREVIOUS CHATS</div>
+ <div id="history"></div>
 
-<div class="controls">
-<input id="message" placeholder="Ask UMI AI..." />
-<button onclick="sendMessage()">➤</button>
-<button onclick="voiceInput()">🎤</button>
-</div>
-<p class="note">One Code • One World</p>
+ <p class="note">One Code • One World</p>
+</aside>
+
+<main class="main">
+
+ <div class="topbar">
+  <button class="menu-button" onclick="toggleSidebar()">☰</button>
+  <span style="color:#91a9c9;font-size:13px">UMI AI 2.0</span>
+ </div>
+
+ <header>
+  <h1>UMI AI</h1>
+  <p>Created by Amar Boss</p>
+  <div class="status">● UMI CODE Assistant</div>
+ </header>
+
+ <div id="chat"></div>
+
+ <div class="controls">
+  <input id="message" placeholder="Ask UMI AI..." />
+  <button class="send-button" onclick="sendMessage()">➤</button>
+  <button class="voice-button" onclick="voiceInput()">🎤</button>
+ </div>
+
+ <p class="note">One Code • One World</p>
+</main>
 </div>
 
 <script>
 const chat=document.getElementById("chat");
 const input=document.getElementById("message");
+const historyBox=document.getElementById("history");
+const sidebar=document.getElementById("sidebar");
 
-function addMessage(text,type){
+const STORAGE_KEY="umi_ai_previous_chats";
+
+let chats=[];
+let currentChatId=null;
+let sending=false;
+
+function makeId(){
+ return Date.now().toString(36)+Math.random().toString(36).slice(2);
+}
+
+function greeting(){
+ return "Hello! 👋 Welcome to UMI AI.\n\n"+
+ "ሰላም! ወደ UMI AI በደህና መጡ።\n\n"+
+ "I am your UMI CODE teacher.\n"+
+ "እኔ የUMI CODE መምህርህ ነኝ።";
+}
+
+function saveChats(){
+ try{
+  localStorage.setItem(STORAGE_KEY,JSON.stringify(chats));
+ }catch(error){
+  alert("Could not save chat history.");
+ }
+}
+
+function getCurrentChat(){
+ return chats.find(c=>c.id===currentChatId);
+}
+
+function addMessage(text,type,save=true){
  const div=document.createElement("div");
  div.className="msg "+type;
  div.textContent=text;
  chat.appendChild(div);
  chat.scrollTop=chat.scrollHeight;
+
+ if(save) saveCurrentMessages();
+ return div;
+}
+
+function saveCurrentMessages(){
+ const current=getCurrentChat();
+ if(!current)return;
+
+ current.messages=[...chat.querySelectorAll(".msg")].map(msg=>({
+  text:msg.textContent,
+  type:msg.classList.contains("user")?"user":"bot"
+ }));
+
+ saveChats();
+ renderHistory();
+}
+
+function createChat(){
+ const id=makeId();
+ const current={
+  id:id,
+  title:"New Chat",
+  messages:[{text:greeting(),type:"bot"}],
+  updated:Date.now()
+ };
+
+ chats.unshift(current);
+ currentChatId=id;
+ saveChats();
+ openChat(id);
+}
+
+function newChat(){
+ createChat();
+ sidebar.classList.remove("open");
+ input.focus();
+}
+
+function openChat(id){
+ const selected=chats.find(c=>c.id===id);
+ if(!selected)return;
+
+ currentChatId=id;
+ chat.innerHTML="";
+
+ selected.messages.forEach(msg=>{
+  addMessage(msg.text,msg.type,false);
+ });
+
+ renderHistory();
+ sidebar.classList.remove("open");
+}
+
+function renderHistory(){
+ historyBox.innerHTML="";
+
+ chats.forEach(item=>{
+  const row=document.createElement("div");
+  row.className="history-item"+
+   (item.id===currentChatId?" active":"");
+
+  const name=document.createElement("span");
+  name.className="history-name";
+  name.textContent=item.title;
+
+  name.onclick=()=>openChat(item.id);
+
+  const del=document.createElement("button");
+  del.className="delete-chat";
+  del.textContent="×";
+  del.title="Delete chat";
+
+  del.onclick=(e)=>{
+   e.stopPropagation();
+   deleteChat(item.id);
+  };
+
+  row.appendChild(name);
+  row.appendChild(del);
+  historyBox.appendChild(row);
+ });
+}
+
+function deleteChat(id){
+ if(!confirm("Delete this conversation?"))return;
+
+ chats=chats.filter(c=>c.id!==id);
+
+ if(currentChatId===id){
+  currentChatId=null;
+  if(chats.length){
+   openChat(chats[0].id);
+  }else{
+   createChat();
+  }
+ }
+
+ saveChats();
+ renderHistory();
+}
+
+function loadChats(){
+ try{
+  const saved=localStorage.getItem(STORAGE_KEY);
+  if(saved){
+   const parsed=JSON.parse(saved);
+   if(Array.isArray(parsed))chats=parsed;
+  }
+ }catch(error){
+  chats=[];
+ }
+
+ if(chats.length){
+  openChat(chats[0].id);
+ }else{
+  createChat();
+ }
 }
 
 async function sendMessage(){
-  const text=input.value.trim();
-  if(!text)return;
+ if(sending)return;
 
-  addMessage(text,"user");
-  input.value="";
+ const text=input.value.trim();
+ if(!text)return;
 
-  const loading=document.createElement("div");
-  loading.className="msg bot";
-  loading.textContent="UMI AI is thinking...";
-  chat.appendChild(loading);
-  chat.scrollTop=chat.scrollHeight;
+ if(!currentChatId)createChat();
 
-  try {
-    const response=await fetch("/api/chat",{
-      method:"POST",
-      headers:{"Content-Type":"application/json"},
-      body:JSON.stringify({message:text})
-    });
+ sending=true;
+ input.value="";
 
-    const data=await response.json();
-    loading.remove();
+ const current=getCurrentChat();
 
-    if(!response.ok){
-      addMessage(data.error || "AI service error.","bot");
-      return;
-    }
+ if(current.title==="New Chat"){
+  current.title=text.slice(0,35);
+ }
 
-    addMessage(data.reply || "No response received.","bot");
+ addMessage(text,"user");
 
-  } catch(error) {
-    loading.remove();
-    addMessage("Connection error. Please try again.","bot");
+ const loading=document.createElement("div");
+ loading.className="msg bot";
+ loading.textContent="UMI AI is thinking...";
+ chat.appendChild(loading);
+ chat.scrollTop=chat.scrollHeight;
+
+ try{
+  const response=await fetch("/api/chat",{
+   method:"POST",
+   headers:{"Content-Type":"application/json"},
+   body:JSON.stringify({message:text})
+  });
+
+  const data=await response.json();
+  loading.remove();
+
+  if(!response.ok){
+   addMessage(data.error||"AI service error.","bot");
+  }else{
+   addMessage(data.reply||"No response received.","bot");
   }
+
+ }catch(error){
+  loading.remove();
+  addMessage("Connection error. Please try again.","bot");
+ }
+
+ current.updated=Date.now();
+ saveCurrentMessages();
+ sending=false;
 }
 
-
+function toggleSidebar(){
+ sidebar.classList.toggle("open");
+}
 
 function voiceInput(){
- const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+ const SpeechRecognition=
+  window.SpeechRecognition||window.webkitSpeechRecognition;
+
  if(!SpeechRecognition){
- alert("Voice input is not supported in this browser.");
- return;
+  alert("Voice input is not supported in this browser.");
+  return;
  }
+
  const recognition=new SpeechRecognition();
  recognition.lang="am-ET";
+
  recognition.onresult=e=>{
- input.value=e.results[0][0].transcript;
- sendMessage();
+  input.value=e.results[0][0].transcript;
+  sendMessage();
  };
+
  recognition.start();
 }
 
 input.addEventListener("keydown",e=>{
  if(e.key==="Enter")sendMessage();
 });
+
+loadChats();
 </script>
 </body>
 </html>
