@@ -7,7 +7,7 @@ import {
 } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-auth.js";
 
 const firebaseConfig = {
-  apiKey: "YOUR_API_KEY",
+  apiKey: "AIzaSyCEP_WQCnWXKFqHCxuthscfFSNfotjPWu",
   authDomain: "umi-ai-79463.firebaseapp.com",
   projectId: "umi-ai-79463",
   storageBucket: "umi-ai-79463.firebasestorage.app",
