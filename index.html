@@ -418,5 +418,50 @@ loadChats();
   <button onclick="signupEmailUser()">Create Account</button>
   <button onclick="loginGoogle()">Continue with Google</button>
 </div>
+ <script type="module">
+import { auth, googleProvider } from "./firebase.js";
+
+import {
+  signInWithEmailAndPassword,
+  createUserWithEmailAndPassword,
+  signInWithPopup
+} from "https://www.gstatic.com/firebasejs/11.0.0/firebase-auth.js";
+
+window.loginEmailUser = async function () {
+  const email = document.getElementById("loginEmail").value;
+  const password = document.getElementById("loginPassword").value;
+
+  try {
+    await signInWithEmailAndPassword(auth, email, password);
+    alert("Login successful!");
+    document.getElementById("loginScreen").style.display = "none";
+  } catch (error) {
+    alert(error.message);
+  }
+};
+
+window.signupEmailUser = async function () {
+  const email = document.getElementById("loginEmail").value;
+  const password = document.getElementById("loginPassword").value;
+
+  try {
+    await createUserWithEmailAndPassword(auth, email, password);
+    alert("Account created successfully!");
+    document.getElementById("loginScreen").style.display = "none";
+  } catch (error) {
+    alert(error.message);
+  }
+};
+
+window.loginGoogle = async function () {
+  try {
+    await signInWithPopup(auth, googleProvider);
+    alert("Google login successful!");
+    document.getElementById("loginScreen").style.display = "none";
+  } catch (error) {
+    alert(error.message);
+  }
+};
+ </script>
 </body>
 </html>
